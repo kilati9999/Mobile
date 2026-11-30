@@ -60,6 +60,7 @@ export const DEVICE_TYPE_META: Record<string, { icon: string; label: string; col
   speed: { icon: "aperture", label: "Quạt", color: colors.sky },
   switch: { icon: "flash", label: "Ổ cắm / relay", color: colors.violet },
   ac: { icon: "snow", label: "Máy lạnh", color: colors.sky },
+  room: { icon: "business", label: "Đèn + máy lạnh", color: colors.violet },
   door: { icon: "lock-closed", label: "Cửa", color: colors.accent },
 };
 

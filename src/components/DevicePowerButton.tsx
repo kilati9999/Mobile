@@ -32,9 +32,11 @@ function iconFor(d: Device, on: boolean): string {
     if (!isTouch4Door(d) && isDoorMoving(d)) return "stop";
     return on ? "garage-open-variant" : "garage-variant";
   }
+  if (d.touch4_slot === "front") return on ? "outdoor-lamp" : "lightbulb-outline"; // đèn sân trước (camera cửa)
   if (d.type === "dimmer") return on ? "lightbulb-on" : "lightbulb-outline";
   if (d.type === "speed") return "fan";
   if (d.type === "ac") return on ? "air-conditioner" : "snowflake-off";
+  if (d.type === "room") return on ? "home-lightning-bolt" : "home-lightning-bolt-outline"; // đèn + máy lạnh phòng họp
   return "power";
 }
 

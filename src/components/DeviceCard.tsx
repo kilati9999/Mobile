@@ -20,6 +20,7 @@ function subtitleFor(device: Device): string {
   if (device.status !== "ok") return STATUS_META[device.status]?.label || device.status_label;
   if (isRollerDoor(device)) return doorStateLabel(device);
   if (device.type === "door") return device.state ? "Đang mở" : "Đã đóng";
+  if (device.touch4_slot === "front") return device.state ? "Đang bật · tự bật khi tối có người" : "Tắt · tự bật khi tối có người";
   if (!device.state) return "Đang tắt";
   return "Đang bật";
 }

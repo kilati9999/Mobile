@@ -38,7 +38,8 @@ const ERROR_LABEL: Record<string, string> = {
 
 export function doorStateLabel(d: Device): string {
   // Touch4 không báo vị trí thật về -> chỉ biết lệnh vừa gửi
-  if (isTouch4Door(d)) return d.state ? "Lệnh gần nhất: Lên" : "Lệnh gần nhất: Xuống";
+  // Cửa cuốn công ty: đèn hành lang nối chung (cửa lên = đèn bật, cửa xuống = đèn tắt)
+  if (isTouch4Door(d)) return d.state ? "Đã lên · đèn hành lang bật" : "Đã xuống · đèn hành lang tắt";
   const st = d.door_state || "";
   if (st === "ERROR" && d.door_error && ERROR_LABEL[d.door_error]) return ERROR_LABEL[d.door_error];
   const labels = d.door_manual ? LABEL_MANUAL : LABEL_AUTO;
