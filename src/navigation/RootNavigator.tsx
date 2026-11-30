@@ -1,6 +1,7 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import React from "react";
 import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
+import DoorEventToast from "../components/DoorEventToast";
 import FallAlertOverlay from "../components/FallAlertOverlay";
 import { useAuth } from "../context/AuthContext";
 import DeviceDetailScreen from "../screens/DeviceDetailScreen";
@@ -69,6 +70,7 @@ export default function RootNavigator() {
         </>
       )}
     </Stack.Navigator>
+    {serverConfigured && user ? <DoorEventToast /> : null}
     {serverConfigured && user ? <FallAlertOverlay /> : null}
     </View>
   );

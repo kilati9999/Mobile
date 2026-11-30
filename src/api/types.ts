@@ -56,6 +56,18 @@ export interface FallAlert {
   ack_by: string | null;
 }
 
+/** Cửa cuốn mở / đóng bằng khuôn mặt + Like (server gc /api/door-events, mới nhất trước) */
+export interface DoorEvent {
+  id: number;
+  time: string; // "HH:MM:SS dd/mm/yyyy"
+  ts: number; // epoch giây (giờ server)
+  camera: string;
+  kind: "door_open" | "door_close";
+  user_name: string | null;
+  confidence: number | null;
+  message: string;
+}
+
 export interface Site {
   id: string;
   name: string;

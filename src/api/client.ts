@@ -1,6 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import Constants from "expo-constants";
-import type { Account, Device, DoorCmd, FallAlert, PendingBoard, SensorsResponse, Site, StateResponse, User } from "./types";
+import type { Account, Device, DoorCmd, DoorEvent, FallAlert, PendingBoard, SensorsResponse, Site, StateResponse, User } from "./types";
 
 const SERVER_URL_KEY = "gesture-home:server-url";
 
@@ -312,6 +312,11 @@ export async function getFallImage(id: number): Promise<string> {
 /** Đã xem -> tắt chuông trên mọi máy. id = "all" để xác nhận tất cả. */
 export function ackFall(id: number | "all"): Promise<{ ok: boolean; alerts: FallAlert[] }> {
   return request(`/api/falls/${id}/ack`, { method: "POST" });
+}
+
+/** Cửa cuốn mở / đóng bằng khuôn mặt + Like (mới nhất trước) */
+export function getDoorEvents(): Promise<DoorEvent[]> {
+  return request<DoorEvent[]>("/api/door-events");
 }
 
 // Cửa cuốn: open = chạy lên, close = chạy xuống, stop = dừng (POST /api/devices/<id>/door)
