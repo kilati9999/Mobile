@@ -1,0 +1,20 @@
+// Gradle init script (workflow chép vào ~/.gradle/init.d/): tải thư viện qua bản sao Maven Central của Google
+// TRƯỚC khi hỏi repo.maven.apache.org - máy build GitHub đôi khi bị Maven Central trả 403 Forbidden (01/12).
+def MIRROR = "https://maven-central.storage-download.googleapis.com/maven2/"
+
+beforeSettings { settings ->
+    settings.pluginManagement.repositories {
+        maven { url MIRROR }
+        gradlePluginPortal()
+        google()
+    }
+}
+
+allprojects {
+    buildscript.repositories {
+        maven { url MIRROR }
+    }
+    repositories {
+        maven { url MIRROR }
+    }
+}

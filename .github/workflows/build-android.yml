@@ -39,6 +39,11 @@ jobs:
           distribution: temurin
           java-version: 17
 
+      - name: Gradle tải thư viện qua bản sao Maven Central (tránh lỗi 403)
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cp .github/gradle-mirror.gradle ~/.gradle/init.d/
+
       - name: Cài EAS CLI
         run: npm install -g eas-cli --prefer-online
 
@@ -51,10 +56,15 @@ jobs:
         run: |
           EXT=apk
           if [ "${{ inputs.profile }}" = "production" ]; then EXT=aab; fi
-          eas build --platform android \
-            --profile ${{ inputs.profile }} \
-            --local --non-interactive \
-            --output ./build/app.$EXT
+          # lỗi mạng tạm thời (403/timeout khi tải thư viện) -> thử lại 1 lần
+          for i in 1 2; do
+            eas build --platform android \
+              --profile ${{ inputs.profile }} \
+              --local --non-interactive \
+              --output ./build/app.$EXT && exit 0
+            echo "Build lần $i lỗi"; sleep 30
+          done
+          exit 1
 
       - name: Upload file build
         uses: actions/upload-artifact@v4
